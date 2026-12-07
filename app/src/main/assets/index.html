@@ -33,10 +33,13 @@ html,body{height:100%;background:#000;color:#fff;overflow:hidden;
   .bottom{flex-direction:column;align-items:flex-start}
   .date,.desc{font-size:5.4vw}.desc{text-align:left}
 }
+#wbtn{position:fixed;right:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.12);color:#fff;
+  border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:10px 16px;font:15px Roboto,Arial,sans-serif}
 </style>
 </head>
 <body>
 <canvas id="stars"></canvas>
+<button id="wbtn">+ Poner widget</button>
 <div class="wrap">
   <div class="top">
     <div class="city" id="city">Telde</div>
@@ -81,6 +84,8 @@ const $ = id => document.getElementById(id);
 const dos = n => String(n).padStart(2,"0");
 
 $("city").textContent = CIUDAD;
+if (window.Android) $("wbtn").onclick = () => Android.ponerWidget(); else $("wbtn").remove();
+setTimeout(() => { const b=$("wbtn"); if (b) b.style.opacity=".35"; }, 8000);
 
 /* ===== Reloj, fecha y santo ===== */
 let ultimoDia = -1;
