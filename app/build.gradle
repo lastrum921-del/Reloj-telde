@@ -6,9 +6,12 @@ android {
         applicationId 'com.telde.reloj'
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
     }
-    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+    signingConfigs {
+        fija { storeFile file('reloj.jks'); storePassword 'relojtelde'; keyAlias 'reloj'; keyPassword 'relojtelde' }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.fija } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
