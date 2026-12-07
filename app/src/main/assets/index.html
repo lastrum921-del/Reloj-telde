@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Reloj Telde</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden;
+  font-family:Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.wrap{position:relative;z-index:1;height:100%;display:grid;
+  grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr auto;
+  padding:4vh 6vw;column-gap:4vw;align-items:center}
+.top{grid-column:1/3}
+.city{font-size:clamp(20px,4.2vh,42px)}
+.santo{font-size:clamp(16px,3.4vh,34px);margin-top:.4vh;opacity:.95}
+.time{font-size:clamp(80px,26vh,280px);font-weight:200;line-height:1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.time small{font-size:.28em;font-weight:300;margin-left:.15em;opacity:.7}
+.wx{display:flex;align-items:center;justify-content:flex-end;gap:2vw}
+.temp{font-size:clamp(48px,13vh,140px);font-weight:300;line-height:1}
+.mm{font-size:clamp(18px,4.4vh,46px);line-height:1.25;opacity:.92}
+.icon{width:clamp(90px,24vh,260px);height:clamp(90px,24vh,260px)}
+.date{font-size:clamp(20px,5.2vh,56px)}
+.desc{font-size:clamp(20px,5.2vh,56px);text-align:right}
+.bottom{grid-column:1/3;display:flex;justify-content:space-between;align-items:end;gap:2vw}
+@media (orientation:portrait){
+  .wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;align-content:center;row-gap:4vh}
+  .top,.bottom{grid-column:1}
+  .time{font-size:clamp(80px,24vw,260px)}
+  .wx{justify-content:flex-start}
+  .bottom{flex-direction:column;align-items:flex-start}
+  .desc{text-align:left}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+  <div class="top">
+    <div class="city" id="city">Telde</div>
+    <div class="santo" id="santo"></div>
+  </div>
+  <div class="time" id="time">--:--</div>
+  <div class="wx">
+    <div class="temp" id="temp">--°</div>
+    <div class="mm"><div id="tmax">--°</div><div id="tmin">--°</div></div>
+    <svg class="icon" id="icon" viewBox="0 0 200 200"></svg>
+  </div>
+  <div class="bottom">
+    <div class="date" id="date"></div>
+    <div class="desc" id="desc">Cargando el tiempo…</div>
+  </div>
+</div>
+
+<script>
+{
+/* ===== Ubicación: Telde (Gran Canaria). Cambia aquí si quieres otra ciudad ===== */
+const CIUDAD = "Telde", LAT = 27.9924, LON = -15.4192;
+
+/* ===== Santoral: un santo o fiesta principal por día (calendario español) ===== */
+const SANTOS = [
+/* Enero */ ["Santa María, Madre de Dios","San Basilio y San Gregorio","Santísimo Nombre de Jesús","Santa Ángela de Foligno","San Simeón Estilita","Epifanía del Señor","San Raimundo de Peñafort","San Severino","San Julián y Santa Basilisa","San Gonzalo de Amarante","San Higinio","San Arcadio","San Hilario","San Félix de Nola","San Mauro","San Marcelo","San Antonio Abad","Santa Prisca","San Mario","San Sebastián y San Fabián","Santa Inés","San Vicente mártir","San Ildefonso","San Francisco de Sales","Conversión de San Pablo","San Timoteo y San Tito","Santa Ángela de Mérici","Santo Tomás de Aquino","San Valero","Santa Martina","San Juan Bosco"],
+/* Febrero */ ["San Cecilio","Virgen de la Candelaria","San Blas","San Andrés Corsini","Santa Águeda","San Pablo Miki y compañeros","San Teodoro","Santa Josefina Bakhita","Santa Apolonia","Santa Escolástica","Nuestra Señora de Lourdes","Santa Eulalia de Barcelona","San Benigno","San Valentín","San Faustino y San Jovita","Santa Juliana","Siete Santos Fundadores","San Simeón","San Álvaro de Córdoba","Santos Francisco y Jacinta Marto","San Pedro Damián","Cátedra de San Pedro","San Policarpo","San Modesto","San Cesáreo","San Alejandro","San Gabriel de la Dolorosa","San Román","San Osvaldo"],
+/* Marzo */ ["San Rosendo","Santa Inés de Praga","San Emeterio y San Celedonio","San Casimiro","San Juan José de la Cruz","San Olegario","Santas Perpetua y Felicidad","San Juan de Dios","Santa Francisca Romana","San Macario","San Eulogio de Córdoba","San Inocencio","San Rodrigo y San Salomón","Santa Matilde","Santa Luisa de Marillac","San Heriberto","San Patricio","San Cirilo de Jerusalén","San José","San Martín de Braga","San Nicolás de Flüe","Santa Lea","Santo Toribio de Mogrovejo","Santa Catalina de Suecia","Anunciación del Señor","San Braulio","San Ruperto","San Sixto III","San Eustasio","San Juan Clímaco","San Benjamín"],
+/* Abril */ ["San Hugo","San Francisco de Paula","San Ricardo","San Isidoro de Sevilla","San Vicente Ferrer","San Celestino I","San Juan Bautista de la Salle","Santa Julia Billiart","Santa Casilda","San Ezequiel","San Estanislao","San Julio I","San Martín I","Santa Liduvina","San Damián de Molokai","Santa Engracia","San Aniceto","San Perfecto","San León IX","Santa Inés de Montepulciano","San Anselmo","San Sotero y San Cayo","San Jorge","San Fidel de Sigmaringa","San Marcos","San Cleto","Nuestra Señora de Montserrat","San Pedro Chanel","Santa Catalina de Siena","San Pío V"],
+/* Mayo */ ["San José Obrero","San Atanasio","San Felipe y Santiago","San José María Rubio","San Ángel de Sicilia","Santo Domingo Savio","Santa Rosa Venerini","San Víctor","San Pacomio","San Juan de Ávila","San Mamerto","Santo Domingo de la Calzada","Nuestra Señora de Fátima","San Matías","San Isidro Labrador","San Juan Nepomuceno","San Pascual Bailón","San Juan I","San Ivo","San Bernardino de Siena","San Cristóbal Magallanes","Santa Rita de Casia","San Desiderio","María Auxiliadora","San Beda","San Felipe Neri","San Agustín de Canterbury","San Germán","San Pablo VI","San Fernando","Visitación de la Virgen"],
+/* Junio */ ["San Justino","San Marcelino y San Pedro","San Carlos Lwanga y compañeros","San Francisco Caracciolo","San Bonifacio","San Norberto","San Pedro de Córdoba","San Medardo","San Efrén","Santa Olivia","San Bernabé","San Juan de Sahagún","San Antonio de Padua","San Eliseo","San Vito","San Aureliano","San Ismael","Santa Marina","San Romualdo","Santa Florentina","San Luis Gonzaga","Santo Tomás Moro","Santa Agripina","San Juan Bautista","San Guillermo","San Pelayo","San Cirilo de Alejandría","San Ireneo","San Pedro y San Pablo","Protomártires de Roma"],
+/* Julio */ ["San Aarón","San Otón","Santo Tomás apóstol","Santa Isabel de Portugal","San Antonio María Zaccaría","Santa María Goretti","San Fermín","San Aquila y Santa Priscila","Santa Verónica Giuliani","San Cristóbal","San Benito","San Juan Gualberto","San Enrique","San Camilo de Lelis","San Buenaventura","Nuestra Señora del Carmen","San Alejo","San Federico","Santas Justa y Rufina","San Elías","San Lorenzo de Brindis","Santa María Magdalena","Santa Brígida","Santa Cristina","Santiago apóstol","San Joaquín y Santa Ana","San Pantaleón","San Nazario","Santa Marta","San Pedro Crisólogo","San Ignacio de Loyola"],
+/* Agosto */ ["San Alfonso María de Ligorio","San Eusebio de Vercelli","Santa Lidia","San Juan María Vianney","Nuestra Señora de las Nieves","Transfiguración del Señor","San Cayetano","Santo Domingo de Guzmán","Santa Teresa Benedicta de la Cruz","San Lorenzo","Santa Clara","Santa Juana Francisca de Chantal","San Hipólito y San Ponciano","San Maximiliano Kolbe","Asunción de la Virgen","San Roque","San Jacinto","Santa Elena","San Juan Eudes","San Bernardo","San Pío X","Santa María Reina","Santa Rosa de Lima","San Bartolomé","San Luis de Francia","San Ceferino","Santa Mónica","San Agustín","Martirio de San Juan Bautista","Santa Juana Jugan","San Ramón Nonato"],
+/* Septiembre */ ["San Gil","San Antolín","San Gregorio Magno","Santa Rosalía","Santa Teresa de Calcuta","San Eleuterio","Santa Regina","Virgen del Pino","San Pedro Claver","San Nicolás de Tolentino","San Proto y San Jacinto","Dulce Nombre de María","San Juan Crisóstomo","Exaltación de la Santa Cruz","Nuestra Señora de los Dolores","San Cornelio y San Cipriano","San Roberto Belarmino","San José de Cupertino","San Jenaro","San Andrés Kim y compañeros","San Mateo","San Mauricio","San Pío de Pietrelcina","Nuestra Señora de la Merced","San Cleofás","San Cosme y San Damián","San Vicente de Paúl","San Wenceslao","San Miguel, San Gabriel y San Rafael","San Jerónimo"],
+/* Octubre */ ["Santa Teresa del Niño Jesús","Santos Ángeles Custodios","San Gerardo","San Francisco de Asís","San Froilán","San Bruno","Nuestra Señora del Rosario","Santa Pelagia","San Dionisio","San Francisco de Borja","San Juan XXIII","Nuestra Señora del Pilar","San Eduardo","San Calixto I","Santa Teresa de Jesús","Santa Margarita María Alacoque","San Ignacio de Antioquía","San Lucas","San Pedro de Alcántara","Santa Irene","Santa Úrsula","San Juan Pablo II","San Juan de Capistrano","San Antonio María Claret","San Frutos","San Evaristo","Santos Vicente, Sabina y Cristeta","San Simón y San Judas","San Narciso","San Marcelo","San Alonso Rodríguez"],
+/* Noviembre */ ["Todos los Santos","Fieles Difuntos","San Martín de Porres","San Carlos Borromeo","San Zacarías y Santa Isabel","San Leonardo","San Ernesto","San Godofredo","Dedicación de San Juan de Letrán","San León Magno","San Martín de Tours","San Josafat","San Diego de Alcalá","San José Pignatelli","San Alberto Magno","Santa Gertrudis","Santa Isabel de Hungría","Dedicación de San Pedro y San Pablo","San Abdías","San Edmundo","Presentación de la Virgen","Santa Cecilia","San Clemente I","San Andrés Dung-Lac y compañeros","Santa Catalina de Alejandría","San Juan Berchmans","Virgen de la Medalla Milagrosa","Santiago de la Marca","San Saturnino","San Andrés"],
+/* Diciembre */ ["San Eloy","Santa Bibiana","San Francisco Javier","Santa Bárbara","San Sabas","San Nicolás de Bari","San Ambrosio","La Inmaculada Concepción","San Juan Diego","Santa Eulalia de Mérida","San Dámaso I","Nuestra Señora de Guadalupe","Santa Lucía","San Juan de la Cruz","Santa Cristiana","Santa Adelaida","San Lázaro","Nuestra Señora de la Esperanza","San Urbano","Santo Domingo de Silos","San Pedro Canisio","Santa Francisca Javiera Cabrini","San Juan de Kety","Santa Adela","Natividad del Señor","San Esteban","San Juan Evangelista","Santos Inocentes","Santo Tomás Becket","San Raúl","San Silvestre"]
+];
+
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const $ = id => document.getElementById(id);
+const dos = n => String(n).padStart(2,"0");
+
+$("city").textContent = CIUDAD;
+
+/* ===== Reloj, fecha y santo ===== */
+let ultimoDia = -1;
+function tick(){
+  const d = new Date();
+  $("time").textContent = d.getHours() + ":" + dos(d.getMinutes());
+  if (d.getDate() !== ultimoDia){
+    ultimoDia = d.getDate();
+    $("date").textContent = DIAS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()] + " de " + d.getFullYear();
+    $("santo").textContent = dos(d.getDate()) + "/" + dos(d.getMonth()+1) + "  " + SANTOS[d.getMonth()][d.getDate()-1];
+  }
+}
+tick(); setInterval(tick, 1000);
+
+/* ===== Icono del tiempo: un solo sol (con nube o lluvia si hace falta) ===== */
+function sol(cx,cy,r){
+  let rays = "";
+  for (let i=0;i<16;i++){
+    const a = i*Math.PI/8, r1=r+6, r2=r+(i%2?14:22);
+    rays += `<line x1="${cx+r1*Math.cos(a)}" y1="${cy+r1*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy+r2*Math.sin(a)}" stroke="#ffb300" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+  }
+  return `<defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3a0"/><stop offset=".55" stop-color="#ffc107"/><stop offset="1" stop-color="#f08c00"/></radialGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <circle cx="${cx}" cy="${cy}" r="${r+8}" fill="#ffb300" opacity=".45" filter="url(#glow)"/>${rays}
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#g)"/>`;
+}
+const nube = (x,y,s,c="#f4f6f8") => `<g transform="translate(${x},${y}) scale(${s})" fill="${c}">
+  <circle cx="30" cy="30" r="22"/><circle cx="58" cy="20" r="28"/><circle cx="86" cy="32" r="20"/>
+  <rect x="10" y="30" width="96" height="22" rx="11"/></g>`;
+const lluvia = (x,y) => [0,1,2].map(i=>`<line x1="${x+i*24}" y1="${y}" x2="${x+i*24-8}" y2="${y+22}" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"/>`).join("");
+
+const TIPOS = {
+  0:["Soleado","sol"],1:["Mayormente soleado","sol"],2:["Parcialmente nublado","nube"],3:["Nublado","nube2"],
+  45:["Niebla","nube2"],48:["Niebla","nube2"],51:["Llovizna","lluvia"],53:["Llovizna","lluvia"],55:["Llovizna intensa","lluvia"],
+  61:["Lluvia débil","lluvia"],63:["Lluvia","lluvia"],65:["Lluvia fuerte","lluvia"],66:["Lluvia helada","lluvia"],67:["Lluvia helada","lluvia"],
+  71:["Nieve","nube2"],73:["Nieve","nube2"],75:["Nieve","nube2"],80:["Chubascos","lluvia"],81:["Chubascos","lluvia"],82:["Chubascos fuertes","lluvia"],
+  95:["Tormenta","lluvia"],96:["Tormenta","lluvia"],99:["Tormenta","lluvia"]
+};
+function pintaIcono(tipo){
+  let s = sol(100,92,58);
+  if (tipo==="nube") s += nube(70,100,1.05);
+  if (tipo==="nube2") s += nube(40,80,1.3,"#dfe4ea");
+  if (tipo==="lluvia") s += nube(40,74,1.3,"#dfe4ea") + lluvia(72,150);
+  $("icon").innerHTML = s;
+}
+pintaIcono("sol");
+
+/* ===== Tiempo real (Open-Meteo, gratis y sin clave) ===== */
+async function tiempo(){
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`;
+    const r = await fetch(url); const j = await r.json();
+    const t = TIPOS[j.current.weather_code] || ["—","sol"];
+    $("temp").textContent = Math.round(j.current.temperature_2m) + "°";
+    $("tmax").textContent = Math.round(j.daily.temperature_2m_max[0]) + "°";
+    $("tmin").textContent = Math.round(j.daily.temperature_2m_min[0]) + "°";
+    $("desc").textContent = t[0];
+    pintaIcono(t[1]);
+  }catch(e){
+    $("desc").textContent = "Sin conexión";
+  }
+}
+tiempo(); setInterval(tiempo, 15*60*1000);
+
+/* ===== Fondo de estrellas ===== */
+const cv = $("stars"), cx = cv.getContext("2d");
+let estrellas = [];
+function fondo(){
+  cv.width = innerWidth; cv.height = innerHeight;
+  estrellas = Array.from({length:Math.round(innerWidth*innerHeight/9000)},()=>({
+    x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*1.6+.3, f:Math.random()*6.28}));
+}
+function dibuja(t){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for (const e of estrellas){
+    cx.globalAlpha = .35 + .65*Math.abs(Math.sin(e.f + t/2500));
+    cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(e.x,e.y,e.r,0,6.28); cx.fill();
+  }
+  requestAnimationFrame(dibuja);
+}
+addEventListener("resize", fondo); fondo(); requestAnimationFrame(dibuja);
+}
+</script>
+</body>
+</html>
