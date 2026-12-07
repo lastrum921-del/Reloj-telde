@@ -9,29 +9,29 @@
 html,body{height:100%;background:#000;color:#fff;overflow:hidden;
   font-family:Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.wrap{position:relative;z-index:1;height:100%;display:grid;
+.wrap{--u:min(1vw,1.8vh);position:relative;z-index:1;height:100%;display:grid;
   grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr auto;
-  padding:4vh 6vw;column-gap:4vw;align-items:center}
+  padding:5vh 6vw;column-gap:4vw;align-items:center}
 .top{grid-column:1/3}
-.city{font-size:clamp(20px,4.2vh,42px)}
-.santo{font-size:clamp(16px,3.4vh,34px);margin-top:.4vh;opacity:.95}
-.time{font-size:clamp(80px,26vh,280px);font-weight:200;line-height:1;letter-spacing:-.02em;
+.city{font-size:calc(var(--u)*3.4)}
+.santo{font-size:calc(var(--u)*2.6);margin-top:.3em;opacity:.9}
+.time{font-size:calc(var(--u)*15);font-weight:200;line-height:1;letter-spacing:-.02em;
   font-variant-numeric:tabular-nums}
-.time small{font-size:.28em;font-weight:300;margin-left:.15em;opacity:.7}
 .wx{display:flex;align-items:center;justify-content:flex-end;gap:2vw}
-.temp{font-size:clamp(48px,13vh,140px);font-weight:300;line-height:1}
-.mm{font-size:clamp(18px,4.4vh,46px);line-height:1.25;opacity:.92}
-.icon{width:clamp(90px,24vh,260px);height:clamp(90px,24vh,260px)}
-.date{font-size:clamp(20px,5.2vh,56px)}
-.desc{font-size:clamp(20px,5.2vh,56px);text-align:right}
+.temp{font-size:calc(var(--u)*8);font-weight:300;line-height:1}
+.mm{font-size:calc(var(--u)*2.8);line-height:1.3;opacity:.9}
+.icon{width:calc(var(--u)*13);height:calc(var(--u)*13);flex:none}
+.date,.desc{font-size:calc(var(--u)*3.2)}
+.desc{text-align:right}
 .bottom{grid-column:1/3;display:flex;justify-content:space-between;align-items:end;gap:2vw}
 @media (orientation:portrait){
-  .wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;align-content:center;row-gap:4vh}
+  .wrap{--u:1vw;grid-template-columns:1fr;grid-template-rows:auto;align-content:center;row-gap:4vh}
   .top,.bottom{grid-column:1}
-  .time{font-size:clamp(80px,24vw,260px)}
-  .wx{justify-content:flex-start}
+  .city{font-size:6vw}.santo{font-size:4.4vw}
+  .time{font-size:22vw}
+  .wx{justify-content:flex-start}.temp{font-size:14vw}.mm{font-size:5vw}.icon{width:24vw;height:24vw}
   .bottom{flex-direction:column;align-items:flex-start}
-  .desc{text-align:left}
+  .date,.desc{font-size:5.4vw}.desc{text-align:left}
 }
 </style>
 </head>

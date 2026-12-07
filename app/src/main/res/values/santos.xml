@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string-array name="santos">
+    <item>Santa María, Madre de Dios</item>
+    <item>San Basilio y San Gregorio</item>
+    <item>Santísimo Nombre de Jesús</item>
+    <item>Santa Ángela de Foligno</item>
+    <item>San Simeón Estilita</item>
+    <item>Epifanía del Señor</item>
+    <item>San Raimundo de Peñafort</item>
+    <item>San Severino</item>
+    <item>San Julián y Santa Basilisa</item>
+    <item>San Gonzalo de Amarante</item>
+    <item>San Higinio</item>
+    <item>San Arcadio</item>
+    <item>San Hilario</item>
+    <item>San Félix de Nola</item>
+    <item>San Mauro</item>
+    <item>San Marcelo</item>
+    <item>San Antonio Abad</item>
+    <item>Santa Prisca</item>
+    <item>San Mario</item>
+    <item>San Sebastián y San Fabián</item>
+    <item>Santa Inés</item>
+    <item>San Vicente mártir</item>
+    <item>San Ildefonso</item>
+    <item>San Francisco de Sales</item>
+    <item>Conversión de San Pablo</item>
+    <item>San Timoteo y San Tito</item>
+    <item>Santa Ángela de Mérici</item>
+    <item>Santo Tomás de Aquino</item>
+    <item>San Valero</item>
+    <item>Santa Martina</item>
+    <item>San Juan Bosco</item>
+    <item>San Cecilio</item>
+    <item>Virgen de la Candelaria</item>
+    <item>San Blas</item>
+    <item>San Andrés Corsini</item>
+    <item>Santa Águeda</item>
+    <item>San Pablo Miki y compañeros</item>
+    <item>San Teodoro</item>
+    <item>Santa Josefina Bakhita</item>
+    <item>Santa Apolonia</item>
+    <item>Santa Escolástica</item>
+    <item>Nuestra Señora de Lourdes</item>
+    <item>Santa Eulalia de Barcelona</item>
+    <item>San Benigno</item>
+    <item>San Valentín</item>
+    <item>San Faustino y San Jovita</item>
+    <item>Santa Juliana</item>
+    <item>Siete Santos Fundadores</item>
+    <item>San Simeón</item>
+    <item>San Álvaro de Córdoba</item>
+    <item>Santos Francisco y Jacinta Marto</item>
+    <item>San Pedro Damián</item>
+    <item>Cátedra de San Pedro</item>
+    <item>San Policarpo</item>
+    <item>San Modesto</item>
+    <item>San Cesáreo</item>
+    <item>San Alejandro</item>
+    <item>San Gabriel de la Dolorosa</item>
+    <item>San Román</item>
+    <item>San Osvaldo</item>
+    <item>San Rosendo</item>
+    <item>Santa Inés de Praga</item>
+    <item>San Emeterio y San Celedonio</item>
+    <item>San Casimiro</item>
+    <item>San Juan José de la Cruz</item>
+    <item>San Olegario</item>
+    <item>Santas Perpetua y Felicidad</item>
+    <item>San Juan de Dios</item>
+    <item>Santa Francisca Romana</item>
+    <item>San Macario</item>
+    <item>San Eulogio de Córdoba</item>
+    <item>San Inocencio</item>
+    <item>San Rodrigo y San Salomón</item>
+    <item>Santa Matilde</item>
+    <item>Santa Luisa de Marillac</item>
+    <item>San Heriberto</item>
+    <item>San Patricio</item>
+    <item>San Cirilo de Jerusalén</item>
+    <item>San José</item>
+    <item>San Martín de Braga</item>
+    <item>San Nicolás de Flüe</item>
+    <item>Santa Lea</item>
+    <item>Santo Toribio de Mogrovejo</item>
+    <item>Santa Catalina de Suecia</item>
+    <item>Anunciación del Señor</item>
+    <item>San Braulio</item>
+    <item>San Ruperto</item>
+    <item>San Sixto III</item>
+    <item>San Eustasio</item>
+    <item>San Juan Clímaco</item>
+    <item>San Benjamín</item>
+    <item>San Hugo</item>
+    <item>San Francisco de Paula</item>
+    <item>San Ricardo</item>
+    <item>San Isidoro de Sevilla</item>
+    <item>San Vicente Ferrer</item>
+    <item>San Celestino I</item>
+    <item>San Juan Bautista de la Salle</item>
+    <item>Santa Julia Billiart</item>
+    <item>Santa Casilda</item>
+    <item>San Ezequiel</item>
+    <item>San Estanislao</item>
+    <item>San Julio I</item>
+    <item>San Martín I</item>
+    <item>Santa Liduvina</item>
+    <item>San Damián de Molokai</item>
+    <item>Santa Engracia</item>
+    <item>San Aniceto</item>
+    <item>San Perfecto</item>
+    <item>San León IX</item>
+    <item>Santa Inés de Montepulciano</item>
+    <item>San Anselmo</item>
+    <item>San Sotero y San Cayo</item>
+    <item>San Jorge</item>
+    <item>San Fidel de Sigmaringa</item>
+    <item>San Marcos</item>
+    <item>San Cleto</item>
+    <item>Nuestra Señora de Montserrat</item>
+    <item>San Pedro Chanel</item>
+    <item>Santa Catalina de Siena</item>
+    <item>San Pío V</item>
+    <item>San José Obrero</item>
+    <item>San Atanasio</item>
+    <item>San Felipe y Santiago</item>
+    <item>San José María Rubio</item>
+    <item>San Ángel de Sicilia</item>
+    <item>Santo Domingo Savio</item>
+    <item>Santa Rosa Venerini</item>
+    <item>San Víctor</item>
+    <item>San Pacomio</item>
+    <item>San Juan de Ávila</item>
+    <item>San Mamerto</item>
+    <item>Santo Domingo de la Calzada</item>
+    <item>Nuestra Señora de Fátima</item>
+    <item>San Matías</item>
+    <item>San Isidro Labrador</item>
+    <item>San Juan Nepomuceno</item>
+    <item>San Pascual Bailón</item>
+    <item>San Juan I</item>
+    <item>San Ivo</item>
+    <item>San Bernardino de Siena</item>
+    <item>San Cristóbal Magallanes</item>
+    <item>Santa Rita de Casia</item>
+    <item>San Desiderio</item>
+    <item>María Auxiliadora</item>
+    <item>San Beda</item>
+    <item>San Felipe Neri</item>
+    <item>San Agustín de Canterbury</item>
+    <item>San Germán</item>
+    <item>San Pablo VI</item>
+    <item>San Fernando</item>
+    <item>Visitación de la Virgen</item>
+    <item>San Justino</item>
+    <item>San Marcelino y San Pedro</item>
+    <item>San Carlos Lwanga y compañeros</item>
+    <item>San Francisco Caracciolo</item>
+    <item>San Bonifacio</item>
+    <item>San Norberto</item>
+    <item>San Pedro de Córdoba</item>
+    <item>San Medardo</item>
+    <item>San Efrén</item>
+    <item>Santa Olivia</item>
+    <item>San Bernabé</item>
+    <item>San Juan de Sahagún</item>
+    <item>San Antonio de Padua</item>
+    <item>San Eliseo</item>
+    <item>San Vito</item>
+    <item>San Aureliano</item>
+    <item>San Ismael</item>
+    <item>Santa Marina</item>
+    <item>San Romualdo</item>
+    <item>Santa Florentina</item>
+    <item>San Luis Gonzaga</item>
+    <item>Santo Tomás Moro</item>
+    <item>Santa Agripina</item>
+    <item>San Juan Bautista</item>
+    <item>San Guillermo</item>
+    <item>San Pelayo</item>
+    <item>San Cirilo de Alejandría</item>
+    <item>San Ireneo</item>
+    <item>San Pedro y San Pablo</item>
+    <item>Protomártires de Roma</item>
+    <item>San Aarón</item>
+    <item>San Otón</item>
+    <item>Santo Tomás apóstol</item>
+    <item>Santa Isabel de Portugal</item>
+    <item>San Antonio María Zaccaría</item>
+    <item>Santa María Goretti</item>
+    <item>San Fermín</item>
+    <item>San Aquila y Santa Priscila</item>
+    <item>Santa Verónica Giuliani</item>
+    <item>San Cristóbal</item>
+    <item>San Benito</item>
+    <item>San Juan Gualberto</item>
+    <item>San Enrique</item>
+    <item>San Camilo de Lelis</item>
+    <item>San Buenaventura</item>
+    <item>Nuestra Señora del Carmen</item>
+    <item>San Alejo</item>
+    <item>San Federico</item>
+    <item>Santas Justa y Rufina</item>
+    <item>San Elías</item>
+    <item>San Lorenzo de Brindis</item>
+    <item>Santa María Magdalena</item>
+    <item>Santa Brígida</item>
+    <item>Santa Cristina</item>
+    <item>Santiago apóstol</item>
+    <item>San Joaquín y Santa Ana</item>
+    <item>San Pantaleón</item>
+    <item>San Nazario</item>
+    <item>Santa Marta</item>
+    <item>San Pedro Crisólogo</item>
+    <item>San Ignacio de Loyola</item>
+    <item>San Alfonso María de Ligorio</item>
+    <item>San Eusebio de Vercelli</item>
+    <item>Santa Lidia</item>
+    <item>San Juan María Vianney</item>
+    <item>Nuestra Señora de las Nieves</item>
+    <item>Transfiguración del Señor</item>
+    <item>San Cayetano</item>
+    <item>Santo Domingo de Guzmán</item>
+    <item>Santa Teresa Benedicta de la Cruz</item>
+    <item>San Lorenzo</item>
+    <item>Santa Clara</item>
+    <item>Santa Juana Francisca de Chantal</item>
+    <item>San Hipólito y San Ponciano</item>
+    <item>San Maximiliano Kolbe</item>
+    <item>Asunción de la Virgen</item>
+    <item>San Roque</item>
+    <item>San Jacinto</item>
+    <item>Santa Elena</item>
+    <item>San Juan Eudes</item>
+    <item>San Bernardo</item>
+    <item>San Pío X</item>
+    <item>Santa María Reina</item>
+    <item>Santa Rosa de Lima</item>
+    <item>San Bartolomé</item>
+    <item>San Luis de Francia</item>
+    <item>San Ceferino</item>
+    <item>Santa Mónica</item>
+    <item>San Agustín</item>
+    <item>Martirio de San Juan Bautista</item>
+    <item>Santa Juana Jugan</item>
+    <item>San Ramón Nonato</item>
+    <item>San Gil</item>
+    <item>San Antolín</item>
+    <item>San Gregorio Magno</item>
+    <item>Santa Rosalía</item>
+    <item>Santa Teresa de Calcuta</item>
+    <item>San Eleuterio</item>
+    <item>Santa Regina</item>
+    <item>Virgen del Pino</item>
+    <item>San Pedro Claver</item>
+    <item>San Nicolás de Tolentino</item>
+    <item>San Proto y San Jacinto</item>
+    <item>Dulce Nombre de María</item>
+    <item>San Juan Crisóstomo</item>
+    <item>Exaltación de la Santa Cruz</item>
+    <item>Nuestra Señora de los Dolores</item>
+    <item>San Cornelio y San Cipriano</item>
+    <item>San Roberto Belarmino</item>
+    <item>San José de Cupertino</item>
+    <item>San Jenaro</item>
+    <item>San Andrés Kim y compañeros</item>
+    <item>San Mateo</item>
+    <item>San Mauricio</item>
+    <item>San Pío de Pietrelcina</item>
+    <item>Nuestra Señora de la Merced</item>
+    <item>San Cleofás</item>
+    <item>San Cosme y San Damián</item>
+    <item>San Vicente de Paúl</item>
+    <item>San Wenceslao</item>
+    <item>San Miguel, San Gabriel y San Rafael</item>
+    <item>San Jerónimo</item>
+    <item>Santa Teresa del Niño Jesús</item>
+    <item>Santos Ángeles Custodios</item>
+    <item>San Gerardo</item>
+    <item>San Francisco de Asís</item>
+    <item>San Froilán</item>
+    <item>San Bruno</item>
+    <item>Nuestra Señora del Rosario</item>
+    <item>Santa Pelagia</item>
+    <item>San Dionisio</item>
+    <item>San Francisco de Borja</item>
+    <item>San Juan XXIII</item>
+    <item>Nuestra Señora del Pilar</item>
+    <item>San Eduardo</item>
+    <item>San Calixto I</item>
+    <item>Santa Teresa de Jesús</item>
+    <item>Santa Margarita María Alacoque</item>
+    <item>San Ignacio de Antioquía</item>
+    <item>San Lucas</item>
+    <item>San Pedro de Alcántara</item>
+    <item>Santa Irene</item>
+    <item>Santa Úrsula</item>
+    <item>San Juan Pablo II</item>
+    <item>San Juan de Capistrano</item>
+    <item>San Antonio María Claret</item>
+    <item>San Frutos</item>
+    <item>San Evaristo</item>
+    <item>Santos Vicente, Sabina y Cristeta</item>
+    <item>San Simón y San Judas</item>
+    <item>San Narciso</item>
+    <item>San Marcelo</item>
+    <item>San Alonso Rodríguez</item>
+    <item>Todos los Santos</item>
+    <item>Fieles Difuntos</item>
+    <item>San Martín de Porres</item>
+    <item>San Carlos Borromeo</item>
+    <item>San Zacarías y Santa Isabel</item>
+    <item>San Leonardo</item>
+    <item>San Ernesto</item>
+    <item>San Godofredo</item>
+    <item>Dedicación de San Juan de Letrán</item>
+    <item>San León Magno</item>
+    <item>San Martín de Tours</item>
+    <item>San Josafat</item>
+    <item>San Diego de Alcalá</item>
+    <item>San José Pignatelli</item>
+    <item>San Alberto Magno</item>
+    <item>Santa Gertrudis</item>
+    <item>Santa Isabel de Hungría</item>
+    <item>Dedicación de San Pedro y San Pablo</item>
+    <item>San Abdías</item>
+    <item>San Edmundo</item>
+    <item>Presentación de la Virgen</item>
+    <item>Santa Cecilia</item>
+    <item>San Clemente I</item>
+    <item>San Andrés Dung-Lac y compañeros</item>
+    <item>Santa Catalina de Alejandría</item>
+    <item>San Juan Berchmans</item>
+    <item>Virgen de la Medalla Milagrosa</item>
+    <item>Santiago de la Marca</item>
+    <item>San Saturnino</item>
+    <item>San Andrés</item>
+    <item>San Eloy</item>
+    <item>Santa Bibiana</item>
+    <item>San Francisco Javier</item>
+    <item>Santa Bárbara</item>
+    <item>San Sabas</item>
+    <item>San Nicolás de Bari</item>
+    <item>San Ambrosio</item>
+    <item>La Inmaculada Concepción</item>
+    <item>San Juan Diego</item>
+    <item>Santa Eulalia de Mérida</item>
+    <item>San Dámaso I</item>
+    <item>Nuestra Señora de Guadalupe</item>
+    <item>Santa Lucía</item>
+    <item>San Juan de la Cruz</item>
+    <item>Santa Cristiana</item>
+    <item>Santa Adelaida</item>
+    <item>San Lázaro</item>
+    <item>Nuestra Señora de la Esperanza</item>
+    <item>San Urbano</item>
+    <item>Santo Domingo de Silos</item>
+    <item>San Pedro Canisio</item>
+    <item>Santa Francisca Javiera Cabrini</item>
+    <item>San Juan de Kety</item>
+    <item>Santa Adela</item>
+    <item>Natividad del Señor</item>
+    <item>San Esteban</item>
+    <item>San Juan Evangelista</item>
+    <item>Santos Inocentes</item>
+    <item>Santo Tomás Becket</item>
+    <item>San Raúl</item>
+    <item>San Silvestre</item>
+  </string-array>
+</resources>

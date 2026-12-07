@@ -22,10 +22,12 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        s.setTextZoom(100); // no agrandar con la letra grande del sistema
         web.setWebViewClient(new WebViewClient());
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
         ocultarBarras();
+        RelojWidget.pintar(this);
     }
 
     @Override
